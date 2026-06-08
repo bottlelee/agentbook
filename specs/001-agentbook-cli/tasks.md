@@ -32,7 +32,7 @@
 - [ ] T004 [P] Create Flow and Task dataclasses in `src/agentbook/core/flow.py` and `src/agentbook/core/task.py` (matching data-model.md schema)
 - [ ] T005 [P] Implement YAML parser + Jinja2 renderer in `src/agentbook/core/parser.py` (read flows.yaml, render {{ playbook_dir }})
 - [ ] T006 [P] Implement schema validator in `src/agentbook/core/validator.py` (validate required fields, agent identifier, mode)
-- [ ] T007 Create default Jinja2 template in `src/agentbook/templates/default.j2` (generates CrewAI Flow class with @start/@listen)
+- [ ] T007 Create default Jinja2 template in `src/agentbook/templates/default.j2` (generates CrewAI Flow class with @start/@listen; task `params` rendered as keyword args to agent.kickoff_async)
 
 **Checkpoint**: Foundation ready — user story implementation can now begin in parallel
 
@@ -45,7 +45,7 @@
 **Independent Test**: Write a 3-step `flows.yaml` (fetch data, analyze, report), run `agentbook run flows.yaml`, verify CrewAI flow executes and produces valid output
 
 - [ ] T008 Implement code generator in `src/agentbook/core/generator.py` (render Jinja2 template with parsed flow data, write output)
-- [ ] T009 [P] Implement `generate` command in `src/agentbook/cli/commands/generate.py` (read flows.yaml, validate, generate code to stdout or --output file)
+- [ ] T009 [P] Implement `generate` command in `src/agentbook/cli/commands/generate.py` (read flows.yaml, validate, generate code to stdout or --output file; validate generated Python with `ast.parse` before output)
 - [ ] T010 [P] Implement `run` command in `src/agentbook/cli/commands/run.py` (generate + execute CrewAI Flow, --verbose for code preview)
 - [ ] T011 Implement CLI entrypoint with Click group in `src/agentbook/cli/main.py` (register run/generate commands, --help, --version)
 - [ ] T012 Create test fixture YAML files in `tests/fixtures/` (simple_flow.yaml with 3 tasks, invalid_flow.yaml with syntax errors)
@@ -93,6 +93,7 @@
 - [ ] T023 Detect downstream dependency gaps (task A's `dest` is task B's `src` but file is empty/missing)
 - [ ] T024 Run quickstart.md validation: ensure all quickstart examples produce correct output
 - [ ] T025 [P] Code cleanup: consistent exit codes, error messages, docstrings across all modules
+- [ ] T026 Validate agent identifiers from flows.yaml exist in `config/agents.yaml` at parse time; error with "unresolved agent: <id>" and exit code 3
 
 ---
 
