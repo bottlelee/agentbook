@@ -1,0 +1,32 @@
+"""Custom template: {{ flow.name }}"""
+
+from crewai.flow.flow import Flow, listen, start
+from crewai import Agent
+import logging
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+class {{ flow.name }}(Flow[dict]):
+
+{% for task in flow.tasks %}
+  {% if loop.first %}
+    @start()
+  {% else %}
+    @listen({{ flow.tasks[loop.index0 - 1].name }})
+  {% endif %}
+    def {{ task.name }}(self{% if not loop.first %}, previous_output{% endif %}):
+        logger.info("Starting task: {{ task.name }}")
+        agent = Agent(
+            role="{{ task.agent }}",
+            goal="{{ task.prompt[:80] }}",
+            backstory="Auto-generated agent for {{ task.agent }}",
+        )
+        result = agent.kickoff("{{ task.prompt | replace('\n', '\\n') }}")
+        logger.info("Completed task: {{ task.name }}")
+        return result
+
+{% endfor %}
+if __name__ == "__main__":
+    flow = {{ flow.name }}()
+    flow.kickoff()

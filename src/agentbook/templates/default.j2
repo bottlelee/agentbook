@@ -1,0 +1,37 @@
+"""Auto-generated flow from {{ flow.name }} — AgentBook CLI."""
+
+from crewai.flow.flow import Flow, listen, start
+from crewai import Agent
+
+
+class {{ flow.name }}(Flow[dict]):
+
+{% for task in flow.tasks %}
+  {% if loop.first %}
+    @start()
+  {% else %}
+    @listen({{ flow.tasks[loop.index0 - 1].name }})
+  {% endif %}
+    def {{ task.name }}(self{% if not loop.first %}, previous_output{% endif %}):
+        {% if task.src %}with open("{{ task.src }}") as _f:
+            src_content = _f.read()
+        {% endif %}
+        agent = Agent(
+            role="{{ task.agent }}",
+            goal="{{ task.prompt[:80] }}",
+            backstory="Auto-generated agent for {{ task.agent }}",
+        )
+        {% if task.params %}
+        result = agent.kickoff("{{ task.prompt | replace('\n', '\\n') }}", **{{ task.params | tojson }})
+        {% else %}
+        result = agent.kickoff("{{ task.prompt | replace('\n', '\\n') }}")
+        {% endif %}
+        {% if task.dest %}with open("{{ task.dest }}", "w") as _f:
+            _f.write(result.raw if hasattr(result, 'raw') else str(result))
+        {% endif %}
+        return result
+
+{% endfor %}
+if __name__ == "__main__":
+    flow = {{ flow.name }}()
+    flow.kickoff()

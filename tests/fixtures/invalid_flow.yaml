@@ -1,0 +1,6 @@
+name: bad_flow
+mode: sequential
+tasks:
+  - name: 123invalid_name
+    agent: researcher
+    prompt: "This task has an invalid Python identifier as name"

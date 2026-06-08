@@ -1,0 +1,19 @@
+name: test_workflow
+mode: sequential
+tasks:
+  - name: fetch_data
+    agent: researcher
+    prompt: "Fetch the latest data on AI trends"
+    dest: "{{ playbook_dir }}/output/raw_data.txt"
+
+  - name: analyze_data
+    agent: analyst
+    prompt: "Analyze the fetched data for key insights"
+    src: "{{ playbook_dir }}/output/raw_data.txt"
+    dest: "{{ playbook_dir }}/output/analysis.md"
+
+  - name: generate_report
+    agent: writer
+    prompt: "Write a summary report based on the analysis"
+    src: "{{ playbook_dir }}/output/analysis.md"
+    dest: "{{ playbook_dir }}/output/report.md"

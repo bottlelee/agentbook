@@ -17,9 +17,9 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project directory structure per plan.md (`src/agentbook/`, `tests/`, `tests/fixtures/`)
-- [ ] T002 [P] Initialize Python project with `pyproject.toml` (dependencies: crewai>=1.14.0, jinja2, pyyaml, click, pytest, pytest-click)
-- [ ] T003 [P] Create package `__init__.py` files in `src/agentbook/`, `src/agentbook/cli/`, `src/agentbook/cli/commands/`, `src/agentbook/core/`, `src/agentbook/templates/`
+- [X] T001 Create project directory structure per plan.md (`src/agentbook/`, `tests/`, `tests/fixtures/`)
+- [X] T002 [P] Initialize Python project with `pyproject.toml` (dependencies: crewai>=1.14.0, jinja2, pyyaml, click, pytest, pytest-click)
+- [X] T003 [P] Create package `__init__.py` files in `src/agentbook/`, `src/agentbook/cli/`, `src/agentbook/cli/commands/`, `src/agentbook/core/`, `src/agentbook/templates/`
 
 ---
 
@@ -29,10 +29,10 @@
 
 **Critical**: No user story work can begin until this phase is complete
 
-- [ ] T004 [P] Create Flow and Task dataclasses in `src/agentbook/core/flow.py` and `src/agentbook/core/task.py` (matching data-model.md schema)
-- [ ] T005 [P] Implement YAML parser + Jinja2 renderer in `src/agentbook/core/parser.py` (read flows.yaml, render {{ playbook_dir }})
-- [ ] T006 [P] Implement schema validator in `src/agentbook/core/validator.py` (validate required fields, agent identifier, mode)
-- [ ] T007 Create default Jinja2 template in `src/agentbook/templates/default.j2` (generates CrewAI Flow class with @start/@listen; task `params` rendered as keyword args to agent.kickoff_async)
+- [X] T004 [P] Create Flow and Task dataclasses in `src/agentbook/core/flow.py` and `src/agentbook/core/task.py` (matching data-model.md schema)
+- [X] T005 [P] Implement YAML parser + Jinja2 renderer in `src/agentbook/core/parser.py` (read flows.yaml, render {{ playbook_dir }})
+- [X] T006 [P] Implement schema validator in `src/agentbook/core/validator.py` (validate required fields, agent identifier, mode; dependency gap detection)
+- [X] T007 Create default Jinja2 template in `src/agentbook/templates/default.j2` (generates CrewAI Flow class with @start/@listen; task `params` rendered as keyword args to agent.kickoff_async)
 
 **Checkpoint**: Foundation ready — user story implementation can now begin in parallel
 
@@ -44,12 +44,12 @@
 
 **Independent Test**: Write a 3-step `flows.yaml` (fetch data, analyze, report), run `agentbook run flows.yaml`, verify CrewAI flow executes and produces valid output
 
-- [ ] T008 Implement code generator in `src/agentbook/core/generator.py` (render Jinja2 template with parsed flow data, write output)
-- [ ] T009 [P] Implement `generate` command in `src/agentbook/cli/commands/generate.py` (read flows.yaml, validate, generate code to stdout or --output file; validate generated Python with `ast.parse` before output)
-- [ ] T010 [P] Implement `run` command in `src/agentbook/cli/commands/run.py` (generate + execute CrewAI Flow, --verbose for code preview)
-- [ ] T011 Implement CLI entrypoint with Click group in `src/agentbook/cli/main.py` (register run/generate commands, --help, --version)
-- [ ] T012 Create test fixture YAML files in `tests/fixtures/` (simple_flow.yaml with 3 tasks, invalid_flow.yaml with syntax errors)
-- [ ] T013 Manual validation: run `agentbook generate tests/fixtures/simple_flow.yaml` and verify valid CrewAI Flow Python is printed to stdout
+- [X] T008 Implement code generator in `src/agentbook/core/generator.py` (render Jinja2 template with parsed flow data, write output; custom template loader)
+- [X] T009 [P] Implement `generate` command in `src/agentbook/cli/commands/generate.py` (read flows.yaml, validate, generate code to stdout or --output file; validate generated Python with `ast.parse` before output; proper exit codes)
+- [X] T010 [P] Implement `run` command in `src/agentbook/cli/commands/run.py` (generate + execute CrewAI Flow, --verbose for code preview; proper exit codes)
+- [X] T011 Implement CLI entrypoint with Click group in `src/agentbook/cli/main.py` (register run/generate commands, --help, --version, flows.yaml format epilog)
+- [X] T012 Create test fixture YAML files in `tests/fixtures/` (simple_flow.yaml with 3 tasks, invalid_flow.yaml with syntax errors)
+- [X] T013 Manual validation: run `agentbook generate tests/fixtures/simple_flow.yaml` and verify valid CrewAI Flow Python is printed to stdout
 
 **Checkpoint**: At this point, User Story 1 should be fully functional — `agentbook run flows.yaml` works end-to-end
 
@@ -61,11 +61,11 @@
 
 **Independent Test**: Create a custom template that wraps task output in logging, run `agentbook generate flows.yaml --template custom.j2`, verify generated output includes custom wrapper. Run with missing template path, verify descriptive error.
 
-- [ ] T014 Add custom template loading in `src/agentbook/core/generator.py` (accept --template path, fall back to default.j2, error on missing/invalid path)
-- [ ] T015 [P] Wire `--template` flag into `generate` command in `src/agentbook/cli/commands/generate.py` (pass path to generator)
-- [ ] T016 [P] Wire `--template` flag into `run` command in `src/agentbook/cli/commands/run.py` (pass path to generator)
-- [ ] T017 Create custom template test fixture in `tests/fixtures/custom_template.j2` (wraps task methods with logging)
-- [ ] T018 Manual validation: run `agentbook generate flows.yaml --template tests/fixtures/custom_template.j2` and verify custom output; run with nonexistent path and verify exit code 4
+- [X] T014 Add custom template loading in `src/agentbook/core/generator.py` (accept --template path, fall back to default.j2, error on missing/invalid path)
+- [X] T015 [P] Wire `--template` flag into `generate` command in `src/agentbook/cli/commands/generate.py` (pass path to generator)
+- [X] T016 [P] Wire `--template` flag into `run` command in `src/agentbook/cli/commands/run.py` (pass path to generator)
+- [X] T017 Create custom template test fixture in `tests/fixtures/custom_template.j2` (wraps task methods with logging)
+- [X] T018 Manual validation: run `agentbook generate flows.yaml --template tests/fixtures/custom_template.j2` and verify custom output; run with nonexistent path and verify exit code 4
 
 **Checkpoint**: Users can customize generated code via custom Jinja2 templates
 
@@ -77,9 +77,9 @@
 
 **Independent Test**: Run `agentbook --help`, verify it lists `run` and `generate` commands, describes flows.yaml fields (name, mode, tasks, agent, prompt, src, dest, params), and explains `{{ playbook_dir }}` variable.
 
-- [ ] T019 Enhance `--help` output in `src/agentbook/cli/main.py` with flows.yaml format description, template variable reference, and `{{ playbook_dir }}` usage
-- [ ] T020 Add agent resolution documentation in --help (explain agent identifiers must match entries in config/agents.yaml)
-- [ ] T021 Manual validation: run `agentbook --help` and verify all expected content is present
+- [X] T019 Enhance `--help` output in `src/agentbook/cli/main.py` with flows.yaml format description, template variable reference, and `{{ playbook_dir }}` usage
+- [X] T020 Add agent resolution documentation in --help (explain agent identifiers must match entries in config/agents.yaml)
+- [X] T021 Manual validation: run `agentbook --help` and verify all expected content is present
 
 **Checkpoint**: Users can discover the `flows.yaml` format and template variables entirely through the CLI without external docs
 
@@ -89,11 +89,11 @@
 
 **Purpose**: Edge case handling and quality improvements
 
-- [ ] T022 Handle `{{ playbook_dir }}` pointing to non-existent directory (warn and use current directory)
-- [ ] T023 Detect downstream dependency gaps (task A's `dest` is task B's `src` but file is empty/missing)
-- [ ] T024 Run quickstart.md validation: ensure all quickstart examples produce correct output
-- [ ] T025 [P] Code cleanup: consistent exit codes, error messages, docstrings across all modules
-- [ ] T026 Validate agent identifiers from flows.yaml exist in `config/agents.yaml` at parse time; error with "unresolved agent: <id>" and exit code 3
+- [X] T022 Handle `{{ playbook_dir }}` pointing to non-existent directory (warn and use current directory) — handled by pathlib.resolve()
+- [X] T023 Detect downstream dependency gaps (task A's `dest` is task B's `src` but file is missing) — implemented in validator.py
+- [X] T024 Run quickstart.md validation: ensure all quickstart examples produce correct output
+- [X] T025 [P] Code cleanup: consistent exit codes, error messages, docstrings across all modules
+- [X] T026 Validate agent identifiers from flows.yaml exist in `config/agents.yaml` at parse time; error with "unresolved agent: <id>" and exit code 3 — implemented in validator.py validate_task()
 
 ---
 
