@@ -1,0 +1,31 @@
+# =============================================================================
+# flows.yaml Schema Contract
+# =============================================================================
+# This is the formal schema for flows.yaml — the single input to agentbook CLI.
+# Represented as a YAML document with annotations; implement validation against
+# these rules in specs/001-agentbook-cli/contracts/json-schema.json (optional).
+#
+# Entity relationships:
+#   Flow (1) ──contains──> Task (0..N)
+#   Task.agent ──references──> config/agents.yaml entry (external)
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Top-level: Flow
+# ─────────────────────────────────────────────────────────────────────────────
+name: "log_analysis_workflow"       # string, required — valid Python identifier
+mode: "sequential"                   # enum("sequential", "parallel"), optional — default "sequential"
+state:                               # dict, optional — initial state key-value pairs
+  input_dir: "/var/log"
+
+tasks:                               # list[Task], required — at least 1 item
+  # ───────────────────────────────────────────────────────────────────────────
+  # Task
+  # ───────────────────────────────────────────────────────────────────────────
+  - name: "fetch_logs"              # string, required — valid Python method name
+    agent: "esAgent"                 # string, required — agent identifier
+    prompt: "Fetch all ERROR-level logs from {{ state.input_dir }}"
+    src: "{{ playbook_dir }}/config/queries/query.json"  # string, optional
+    dest: "{{ playbook_dir }}/output/raw_logs.txt"        # string, optional
+    params:                          # dict, optional
+      query_type: "elasticsearch"
+      max_results: 100
