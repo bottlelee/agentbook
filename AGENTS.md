@@ -89,3 +89,11 @@ Supported fields map directly to the CrewAI `LLM()` constructor: `model`, `provi
 ## Speckit Workflow
 
 This repo uses speckit-driven feature development via `.opencode/commands/speckit.*`. See skill plugins for workflow details. Git hooks auto-commit at each speckit stage (configured in `.specify/extensions.yml`).
+
+<!-- SPECKIT START -->
+### Current Plan
+
+- **Feature**: Full YAML Coverage for CrewAI
+- **Plan**: specs/003-full-yaml-coverage/plan.md
+- **Spec**: specs/003-full-yaml-coverage/spec.md
+<!-- SPECKIT END -->
