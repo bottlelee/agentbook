@@ -1,0 +1,3 @@
+[submodule "lib/crewai"]
+	path = lib/crewai
+	url = https://github.com/crewAIInc/crewAI.git
