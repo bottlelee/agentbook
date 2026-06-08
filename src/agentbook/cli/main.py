@@ -3,6 +3,7 @@ from __future__ import annotations
 import click
 
 from agentbook.cli.commands.generate import generate
+from agentbook.cli.commands.llm import llm
 from agentbook.cli.commands.run import run
 
 
@@ -34,6 +35,7 @@ def cli() -> None:
 
 cli.add_command(run)
 cli.add_command(generate)
+cli.add_command(llm)
 
 if __name__ == "__main__":
     cli()

@@ -37,10 +37,10 @@ No tasks required.
 
 **Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
 
-- [ ] T001 Create LLMConfig dataclass in src/agentbook/core/llm_config.py with fields matching data-model.md
-- [ ] T002 [P] Create LLM YAML parser in src/agentbook/core/llm_parser.py (reads config/llms.yaml, validates structure, returns list of LLMConfig)
-- [ ] T003 [P] Create LLM config validator in src/agentbook/core/llm_validator.py (validates name is Python identifier, model is non-empty, warns on unknown keys)
-- [ ] T004 Create default LLM Jinja2 template in src/agentbook/templates/llm_default.j2
+- [x] T001 Create LLMConfig dataclass in src/agentbook/core/llm_config.py with fields matching data-model.md
+- [x] T002 [P] Create LLM YAML parser in src/agentbook/core/llm_parser.py (reads config/llms.yaml, validates structure, returns list of LLMConfig)
+- [x] T003 [P] Create LLM config validator in src/agentbook/core/llm_validator.py (validates name is Python identifier, model is non-empty, warns on unknown keys)
+- [x] T004 Create default LLM Jinja2 template in src/agentbook/templates/llm_default.j2
 
 **Checkpoint**: Foundation ready — LLM data model, parser, validator, and template all exist
 
@@ -54,10 +54,10 @@ No tasks required.
 
 ### Implementation for User Story 1
 
-- [ ] T005 [US1] Implement generator dispatch in src/agentbook/core/generator.py — add `generate_llm_code(configs: list[LLMConfig], template_name: str | None = None) -> str` function
-- [ ] T006 [P] [US1] Create `agentbook llm` CLI command in src/agentbook/cli/commands/llm.py (parse args, call parser → validator → generator, output to stdout)
-- [ ] T007 [US1] Register the `llm` command on the Click group in src/agentbook/cli/main.py
-- [ ] T008 [US1] Add `--output` / `-o` flag to the llm command (write to file instead of stdout)
+- [x] T005 [US1] Implement generator dispatch in src/agentbook/core/generator.py — add `generate_llm_code(configs: list[LLMConfig], template_name: str | None = None) -> str` function
+- [x] T006 [P] [US1] Create `agentbook llm` CLI command in src/agentbook/cli/commands/llm.py (parse args, call parser → validator → generator, output to stdout)
+- [x] T007 [US1] Register the `llm` command on the Click group in src/agentbook/cli/main.py
+- [x] T008 [US1] Add `--output` / `-o` flag to the llm command (write to file instead of stdout)
 
 **Checkpoint**: `agentbook llm config/llms.yaml` works end-to-end — parses YAML, validates, generates Python, outputs to stdout or file
 
@@ -71,8 +71,8 @@ No tasks required.
 
 ### Implementation for User Story 2
 
-- [ ] T009 [US2] Add `--module` flag to the `agentbook llm` command in src/agentbook/cli/commands/llm.py
-- [ ] T010 [US2] Update generator to support module-level output in src/agentbook/core/generator.py (when module=True, add `__all__` export list and named constant assignments)
+- [x] T009 [US2] Add `--module` flag to the `agentbook llm` command in src/agentbook/cli/commands/llm.py
+- [x] T010 [US2] Update generator to support module-level output in src/agentbook/core/generator.py (when module=True, add `__all__` export list and named constant assignments)
 
 **Checkpoint**: `agentbook llm config/llms.yaml --module -o output.py` generates a proper Python module with exports
 
@@ -86,8 +86,8 @@ No tasks required.
 
 ### Implementation for User Story 3
 
-- [ ] T011 [US3] [P] Add `--template` flag to the `agentbook llm` command in src/agentbook/cli/commands/llm.py
-- [ ] T012 [US3] Wire custom template loading in generator (reuse CustomTemplateLoader pattern from existing generator.py)
+- [x] T011 [US3] [P] Add `--template` flag to the `agentbook llm` command in src/agentbook/cli/commands/llm.py
+- [x] T012 [US3] Wire custom template loading in generator (reuse CustomTemplateLoader pattern from existing generator.py)
 
 **Checkpoint**: `agentbook llm config/llms.yaml --template custom.j2` generates output using the custom template
 
@@ -97,9 +97,9 @@ No tasks required.
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T013 Update AGENTS.md with the new `agentbook llm` command and llms.yaml format documentation
-- [ ] T014 Add `.gitignore` entry for generated Python files if not already present
-- [ ] T015 Run lint and typecheck to verify no regressions
+- [x] T013 Update AGENTS.md with the new `agentbook llm` command and llms.yaml format documentation
+- [x] T014 Add `.gitignore` entry for generated Python files if not already present
+- [x] T015 Run lint and typecheck to verify no regressions
 
 ---
 

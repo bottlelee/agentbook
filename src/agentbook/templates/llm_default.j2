@@ -1,0 +1,29 @@
+"""Auto-generated LLM configurations — AgentBook CLI."""
+from crewai import LLM
+
+{% if module %}__all__ = [
+{% for llm in configs %}    "{{ llm.name }}",
+{% endfor %}]
+
+{% endif %}
+{% for llm in configs %}
+{{ llm.name }} = LLM(
+    model="{{ llm.model }}",{% if llm.provider != "openai" %}
+    provider="{{ llm.provider }}",{% endif %}{% if llm.temperature is not none %}
+    temperature={{ llm.temperature }},{% endif %}{% if llm.max_tokens is not none %}
+    max_tokens={{ llm.max_tokens }},{% endif %}{% if llm.top_p is not none %}
+    top_p={{ llm.top_p }},{% endif %}{% if llm.timeout is not none %}
+    timeout={{ llm.timeout }},{% endif %}{% if llm.api_key %}
+    api_key="{{ llm.api_key }}",{% endif %}{% if llm.base_url %}
+    base_url="{{ llm.base_url }}",{% endif %}{% if llm.api_base %}
+    api_base="{{ llm.api_base }}",{% endif %}{% if llm.api_version %}
+    api_version="{{ llm.api_version }}",{% endif %}{% if llm.seed is not none %}
+    seed={{ llm.seed }},{% endif %}{% if llm.presence_penalty is not none %}
+    presence_penalty={{ llm.presence_penalty }},{% endif %}{% if llm.frequency_penalty is not none %}
+    frequency_penalty={{ llm.frequency_penalty }},{% endif %}{% if llm.stop %}
+    stop={{ llm.stop | tojson }},{% endif %}{% if llm.reasoning_effort %}
+    reasoning_effort="{{ llm.reasoning_effort }}",{% endif %}{% if llm.stream %}
+    stream=True,{% endif %}
+)
+
+{% endfor %}
